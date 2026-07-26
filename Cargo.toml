@@ -1,0 +1,21 @@
+[package]
+name = "lua-sse-rs"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+anyhow = "1.0.104"
+mlua_derive = "0.12.0"
+mlua = { version = "0.12.0", features = ["anyhow", "async", "module"] }
+tokio = "1.53.1"
+reqwest = "0.12.0"
+reqwest-eventsource = "0.6.0"
+futures-util = "0.3.33"
+eventsource-stream = "0.2.3"
+
+[features]
+default = ["lua51"]
+lua51 = ["mlua/lua51"]
